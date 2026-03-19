@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repaso general de todos los contenidos de 6º</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8fafc; /* Fondo gris muy suave */
+            color: #1e293b;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .theory-box {
+            background-color: #f1f5f9;
+            border-left: 4px solid #cbd5e1;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        .nav-link {
+            transition: all 0.2s;
+        }
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        /* Estilos para el scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        canvas { touch-action: none; } /* Prevenir scroll al tocar el canvas en móviles */
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Navegación Sticky -->
+    <nav class="sticky top-0 z-50 bg-slate-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-2">
+            <div class="flex flex-wrap justify-center gap-2 md:gap-4 py-3 text-xs md:text-sm font-bold">
+                <a href="#numeros" class="nav-link px-3 py-1 rounded-full text-blue-300">1. Números</a>
+                <a href="#fracciones" class="nav-link px-3 py-1 rounded-full text-emerald-300">2. Fracciones</a>
+                <a href="#proporcionalidad" class="nav-link px-3 py-1 rounded-full text-cyan-300">3. Proporcionalidad</a>
+                <a href="#geometria" class="nav-link px-3 py-1 rounded-full text-purple-300">4. Geometría</a>
+                <a href="#medida" class="nav-link px-3 py-1 rounded-full text-amber-300">5. Medida</a>
+                <a href="#estadistica" class="nav-link px-3 py-1 rounded-full text-rose-300">6. Estadística</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="max-w-5xl mx-auto text-center mt-10 mb-12 px-4">
+        <h1 class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-4 drop-shadow-sm leading-tight">Repaso general de todos los contenidos de 6º</h1>
+        <p class="text-slate-600 text-lg md:text-xl font-semibold">Teoría, calculadoras visuales y herramientas interactivas</p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 pb-20 space-y-16">
+
+        <!-- ================= BLOQUE 1: NÚMEROS ================= -->
+        <section id="numeros" class="scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-black text-blue-800 mb-6 border-b-4 border-blue-200 inline-block pb-2">1. Números y Operaciones</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Redondeo -->
+                <div class="card border-t-8 border-blue-400 p-5">
+                    <h3 class="text-xl font-bold text-blue-700 mb-2">🎯 Redondeo</h3>
+                    <div class="theory-box border-blue-300">
+                        Si la cifra siguiente a la que redondeamos es 5 o mayor, sumamos 1. Si es menor que 5, se queda igual.
+                    </div>
+                    <div class="mt-auto space-y-3">
+                        <input type="number" id="rnd-num" value="3456" class="w-full border-2 rounded p-2 text-center text-lg font-bold" oninput="calcRound()">
+                        <select id="rnd-order" class="w-full border rounded p-2 bg-slate-50 font-bold text-slate-700" onchange="calcRound()">
+                            <option value="10">A las Decenas (10)</option>
+                            <option value="100">A las Centenas (100)</option>
+                            <option value="1000">A los Millares (1.000)</option>
+                        </select>
+                        <div class="text-center bg-blue-50 py-2 rounded font-black text-3xl text-blue-600" id="rnd-res">3460</div>
+                    </div>
+                </div>
+
+                <!-- Múltiplos, Divisores y Primos -->
+                <div class="card border-t-8 border-blue-500 p-5 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-blue-700 mb-2">🧬 Primos, Múltiplos y Factores</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="theory-box border-blue-400 mb-0">
+                            <b>Múltiplos:</b> Multiplicar el número por 0, 1, 2...<br>
+                            <b>Divisores:</b> Números que lo dividen exactamente.<br>
+                            <b>Nº Primo:</b> Solo se divide por 1 y por sí mismo (2, 3, 5, 7, 11, 13...).
+                        </div>
+                        <div class="flex flex-col justify-center gap-3">
+                            <label class="text-sm font-bold text-slate-700">Descomponer en factores primos:</label>
+                            <div class="flex gap-2">
+                                <input type="number" id="fact-num" value="60" min="2" class="w-full border-2 rounded p-2 text-center font-bold text-lg">
+                                <button onclick="calcFactors()" class="bg-blue-600 text-white px-4 rounded font-bold hover:bg-blue-700 transition">Calcular</button>
+                            </div>
+                            <div class="bg-slate-800 text-green-400 font-mono p-3 rounded text-lg overflow-x-auto text-center" id="fact-res">60 = 2² &times; 3 &times; 5</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Potencias y Raíz Cuadrada (Arreglado) -->
+                <div class="card border-t-8 border-blue-600 p-5">
+                    <h3 class="text-xl font-bold text-blue-700 mb-2">⚡ Potencias y Raíces</h3>
+                    <div class="theory-box border-blue-500 mb-3 text-xs">
+                        <b>Potencia:</b> a<sup>b</sup> significa multiplicar 'a' por sí mismo 'b' veces.<br>
+                        <b>Raíz &radic;x :</b> Inversa del cuadrado. ¿Qué número multiplicado por sí mismo da X?
+                    </div>
+                    <div class="flex flex-col gap-4 mt-auto">
+                        <div class="bg-blue-50 p-3 rounded-lg text-center">
+                            <div class="flex items-center justify-center gap-2 mb-2">
+                                <input type="number" id="pow-base" value="10" class="w-16 border rounded text-center text-lg font-bold" oninput="calcPow()">
+                                <sup class="text-lg"><input type="number" id="pow-exp" value="3" class="w-12 border rounded text-center text-blue-600 font-bold" oninput="calcPow()"></sup>
+                                <span class="text-lg font-bold mx-1">=</span>
+                                <span id="pow-res" class="text-xl font-black text-blue-800">1000</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-100 p-3 rounded-lg text-center">
+                            <div class="flex items-center justify-center gap-2 mb-2">
+                                <span class="text-2xl font-serif font-bold">&radic;</span>
+                                <input type="number" id="sqrt-num" value="64" class="w-20 border rounded text-center text-lg font-bold" oninput="calcSqrt()">
+                                <span class="text-lg font-bold mx-1">=</span>
+                                <span id="sqrt-res" class="text-xl font-black text-slate-800">8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Propiedades de las Potencias (Nuevo) -->
+                <div class="card border-t-8 border-indigo-500 p-5 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-indigo-700 mb-2">📚 Propiedades de las Potencias</h3>
+                    <div class="theory-box border-indigo-400 text-sm">
+                        <b>Multiplicar (misma base):</b> Se suman los exponentes &rarr; x<sup>a</sup> &times; x<sup>b</sup> = x<sup>a+b</sup><br>
+                        <b>Dividir (misma base):</b> Se restan los exponentes &rarr; x<sup>a</sup> &divide; x<sup>b</sup> = x<sup>a-b</sup><br>
+                        <b>Potencia de potencia:</b> Se multiplican &rarr; (x<sup>a</sup>)<sup>b</sup> = x<sup>a&times;b</sup>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                        <div class="border rounded p-3 bg-indigo-50">
+                            <div class="font-bold text-xs text-indigo-800 mb-1">MULTIPLICACIÓN</div>
+                            <span class="font-mono text-lg">7<sup>3</sup> &times; 7<sup>2</sup> = <b>7<sup>5</sup></b></span>
+                        </div>
+                        <div class="border rounded p-3 bg-indigo-50">
+                            <div class="font-bold text-xs text-indigo-800 mb-1">DIVISIÓN</div>
+                            <span class="font-mono text-lg">5<sup>6</sup> &divide; 5<sup>2</sup> = <b>5<sup>4</sup></b></span>
+                        </div>
+                        <div class="border rounded p-3 bg-indigo-50">
+                            <div class="font-bold text-xs text-indigo-800 mb-1">POTENCIA DE POTENCIA</div>
+                            <span class="font-mono text-lg">(2<sup>3</sup>)<sup>4</sup> = <b>2<sup>12</sup></b></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enteros y Regla de los Signos (Nuevo interactivo) -->
+                <div class="card border-t-8 border-blue-800 p-5 lg:col-span-3">
+                    <h3 class="text-xl font-bold text-blue-800 mb-2">🌡️ Enteros y Regla de los Signos</h3>
+                    <div class="grid md:grid-cols-2 gap-6 items-center">
+                        <div>
+                            <div class="theory-box border-blue-600 text-sm mb-3">
+                                Los números enteros incluyen los positivos (+), los negativos (-) y el cero.<br>
+                                <b>Regla de los signos (para multiplicar y dividir):</b><br>
+                                Amigos (+) de mis amigos (+) = Amigos <b>(+)</b><br>
+                                Enemigos (-) de mis enemigos (-) = Amigos <b>(+)</b><br>
+                                Amigos (+) de mis enemigos (-) = Enemigos <b>(-)</b>
+                            </div>
+                            <!-- Línea visual -->
+                            <div class="flex justify-between items-end border-b-2 border-slate-300 pb-2 relative h-10 mt-6 px-2">
+                                <div class="absolute w-full h-0.5 bg-slate-400 top-1/2 left-0"></div>
+                                <span class="text-red-600 font-bold z-10 bg-white px-1">-3</span>
+                                <span class="text-red-400 font-bold z-10 bg-white px-1">-1</span>
+                                <span class="text-slate-800 font-black z-10 bg-white px-1 text-lg">0</span>
+                                <span class="text-blue-400 font-bold z-10 bg-white px-1">+2</span>
+                                <span class="text-blue-600 font-bold z-10 bg-white px-1">+4</span>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl shadow-inner text-center">
+                            <h4 class="font-bold text-blue-800 mb-3 border-b border-blue-200 pb-1">Calculadora de Enteros</h4>
+                            <div class="flex items-center justify-center gap-2 text-xl mb-3">
+                                <input type="number" id="int-n1" value="-5" class="w-16 border-2 border-slate-300 rounded text-center font-bold" oninput="calcInt()">
+                                <select id="int-op" class="font-black bg-white border-2 border-slate-300 rounded px-1 text-slate-800" onchange="calcInt()">
+                                    <option value="+">+</option>
+                                    <option value="-">-</option>
+                                    <option value="*">&times;</option>
+                                    <option value="/">&divide;</option>
+                                </select>
+                                <input type="number" id="int-n2" value="-3" class="w-16 border-2 border-slate-300 rounded text-center font-bold" oninput="calcInt()">
+                                <span class="font-black">=</span>
+                                <div id="int-res" class="font-black text-white bg-blue-600 px-3 py-1 rounded-lg min-w-[3rem]">+15</div>
+                            </div>
+                            <p id="int-msg" class="text-sm font-bold text-slate-500 mt-2">Menos por Menos = Más</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= BLOQUE 2: FRACCIONES ================= -->
+        <section id="fracciones" class="scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-black text-emerald-800 mb-6 border-b-4 border-emerald-200 inline-block pb-2">2. Fracciones</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Operaciones con Fracciones -->
+                <div class="card border-t-8 border-emerald-500 p-5">
+                    <h3 class="text-xl font-bold text-emerald-700 mb-2">➗ Operaciones Completas</h3>
+                    <div class="theory-box border-emerald-400 text-sm">
+                        <b>Suma/Resta:</b> Necesitas mismo denominador (m.c.m.).<br>
+                        <b>Multiplicación:</b> En línea (Numerador &times; Numerador, Denominador &times; Denominador).<br>
+                        <b>División:</b> Multiplicación en cruz (caramelo).
+                    </div>
+                    
+                    <div class="flex items-center justify-center gap-3 my-6 text-xl">
+                        <div class="flex flex-col items-center">
+                            <input type="number" id="fc-n1" value="3" class="w-12 border-2 border-slate-300 rounded text-center font-bold" oninput="calcAllFractions()">
+                            <div class="w-10 border-b-2 border-slate-800 my-1"></div>
+                            <input type="number" id="fc-d1" value="4" class="w-12 border-2 border-slate-300 rounded text-center font-bold" oninput="calcAllFractions()">
+                        </div>
+                        
+                        <select id="fc-op" class="text-2xl font-black bg-emerald-100 rounded px-2 text-emerald-800 outline-none" onchange="calcAllFractions()">
+                            <option value="+">+</option>
+                            <option value="-">-</option>
+                            <option value="*">&times;</option>
+                            <option value="/">&divide;</option>
+                        </select>
+
+                        <div class="flex flex-col items-center">
+                            <input type="number" id="fc-n2" value="1" class="w-12 border-2 border-slate-300 rounded text-center font-bold" oninput="calcAllFractions()">
+                            <div class="w-10 border-b-2 border-slate-800 my-1"></div>
+                            <input type="number" id="fc-d2" value="6" class="w-12 border-2 border-slate-300 rounded text-center font-bold" oninput="calcAllFractions()">
+                        </div>
+                        
+                        <span class="font-black">=</span>
+                        
+                        <div id="fc-res" class="font-black text-emerald-700 bg-emerald-50 px-3 py-2 rounded-lg text-2xl min-w-[4rem] text-center border border-emerald-200 shadow-inner">11/12</div>
+                    </div>
+                </div>
+
+                <!-- Fracción de una Cantidad -->
+                <div class="card border-t-8 border-emerald-600 p-5">
+                    <h3 class="text-xl font-bold text-emerald-700 mb-2">🍰 Fracción de una Cantidad</h3>
+                    <div class="theory-box border-emerald-500 text-sm">
+                        Para calcular a/b de un número:<br>
+                        1. <b>Divide</b> la cantidad entre el denominador (el de abajo).<br>
+                        2. <b>Multiplica</b> el resultado por el numerador (el de arriba).
+                    </div>
+                    
+                    <div class="flex flex-wrap items-center justify-center gap-4 mt-6 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <div class="flex flex-col items-center text-xl">
+                            <input type="number" id="famt-n" value="2" class="w-12 border border-slate-300 rounded text-center font-bold bg-white" oninput="calcFracAmount()">
+                            <div class="w-10 border-b-2 border-slate-800 my-1"></div>
+                            <input type="number" id="famt-d" value="5" class="w-12 border border-slate-300 rounded text-center font-bold bg-white" oninput="calcFracAmount()">
+                        </div>
+                        <span class="font-bold text-slate-500 text-lg">de</span>
+                        <input type="number" id="famt-tot" value="150" class="w-20 border-2 border-emerald-300 rounded text-center font-bold text-xl p-1 bg-white" oninput="calcFracAmount()">
+                        <span class="font-black text-2xl">=</span>
+                        <div id="famt-res" class="font-black text-3xl text-emerald-700 bg-white px-3 py-1 rounded shadow-sm">60</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= BLOQUE 3: PROPORCIONALIDAD (NUEVO) ================= -->
+        <section id="proporcionalidad" class="scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-black text-cyan-800 mb-6 border-b-4 border-cyan-200 inline-block pb-2">3. Proporcionalidad y Porcentajes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Regla de tres -->
+                <div class="card border-t-8 border-cyan-400 p-5">
+                    <h3 class="text-xl font-bold text-cyan-700 mb-2">⚖️ Regla de Tres Directa</h3>
+                    <div class="theory-box border-cyan-300 text-xs mb-4">
+                        Si al aumentar una cosa, la otra aumenta igual. Multiplica en cruz y divide por el que sobra.
+                    </div>
+                    <div class="bg-cyan-50 p-4 rounded-xl">
+                        <div class="grid grid-cols-[1fr_auto_1fr] gap-2 items-center text-center font-bold mb-2">
+                            <input type="number" id="r3-a" value="3" class="w-full border rounded p-1 text-center" oninput="calcReglaTres()">
+                            <span>&rarr;</span>
+                            <input type="number" id="r3-b" value="15" class="w-full border rounded p-1 text-center" oninput="calcReglaTres()">
+                            
+                            <input type="number" id="r3-c" value="5" class="w-full border rounded p-1 text-center" oninput="calcReglaTres()">
+                            <span>&rarr;</span>
+                            <div class="bg-white border-2 border-cyan-400 rounded p-1 text-cyan-700" id="r3-res">25</div>
+                        </div>
+                        <p class="text-center text-xs text-slate-500 mt-2">X = ( <span id="r3-l1">5</span> &times; <span id="r3-l2">15</span> ) &divide; <span id="r3-l3">3</span></p>
+                    </div>
+                </div>
+
+                <!-- Porcentajes -->
+                <div class="card border-t-8 border-cyan-500 p-5">
+                    <h3 class="text-xl font-bold text-cyan-700 mb-2">💯 Porcentajes</h3>
+                    <div class="theory-box border-cyan-400 text-xs mb-4">
+                        Un porcentaje es una fracción con denominador 100. (Ej: 20% = 20/100).
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-slate-50 p-3 rounded border">
+                            <p class="text-xs font-bold text-slate-600 mb-1">Calcular el % de una cantidad:</p>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="porc-p" value="20" class="w-12 border rounded text-center font-bold" oninput="calcPorcentaje1()"> % de
+                                <input type="number" id="porc-t" value="150" class="w-16 border rounded text-center font-bold" oninput="calcPorcentaje1()"> =
+                                <span id="porc-res1" class="font-black text-cyan-700 text-lg">30</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded border">
+                            <p class="text-xs font-bold text-slate-600 mb-1">Averiguar qué % es una parte:</p>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="porc-part" value="30" class="w-12 border rounded text-center font-bold" oninput="calcPorcentaje2()"> de
+                                <input type="number" id="porc-tot" value="150" class="w-16 border rounded text-center font-bold" oninput="calcPorcentaje2()"> =
+                                <span id="porc-res2" class="font-black text-cyan-700 text-lg">20%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Escalas -->
+                <div class="card border-t-8 border-cyan-600 p-5">
+                    <h3 class="text-xl font-bold text-cyan-700 mb-2">🗺️ Escala de Planos</h3>
+                    <div class="theory-box border-cyan-500 text-xs mb-4">
+                        La escala <b>1:100</b> significa que 1 cm en el plano son 100 cm en la realidad.
+                    </div>
+                    <div class="bg-cyan-50 p-4 rounded-xl text-center">
+                        <p class="font-bold text-sm text-slate-700 mb-2">Escala 1 : <input type="number" id="esc-escala" value="500" class="w-20 border rounded text-center" oninput="calcEscala()"></p>
+                        
+                        <div class="flex justify-center items-center gap-2 text-sm mt-4">
+                            <input type="number" id="esc-plano" value="4" class="w-12 border rounded text-center font-bold" oninput="calcEscala()"> cm en plano
+                        </div>
+                        <div class="text-2xl font-black text-cyan-300 my-1">&darr;</div>
+                        <div class="bg-white border border-cyan-200 rounded p-2">
+                            <span id="esc-res-cm" class="font-bold">2000</span> cm en realidad<br>
+                            <span class="text-cyan-700 font-black text-lg">(= <span id="esc-res-m">20</span> metros)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= BLOQUE 4: GEOMETRÍA ================= -->
+        <section id="geometria" class="scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-black text-purple-800 mb-6 border-b-4 border-purple-200 inline-block pb-2">4. Geometría Plana y Espacial</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Coordenadas Interactivas (Mejorado) -->
+                <div class="card border-t-8 border-purple-400 p-5">
+                    <h3 class="text-xl font-bold text-purple-700 mb-2">📍 Coordenadas Cartesianas</h3>
+                    <div class="theory-box border-purple-300 text-xs mb-3">
+                        Eje <b>X (horizontal)</b> y Eje <b>Y (vertical)</b>. Haz clic en el plano para mover el punto rojo y ver sus coordenadas <b>(X, Y)</b>.
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="relative w-full max-w-[240px] aspect-square rounded-lg shadow-inner overflow-hidden border-2 border-slate-300 cursor-crosshair bg-white" id="coord-container">
+                            <canvas id="coordCanvas" width="240" height="240"></canvas>
+                        </div>
+                        <div class="mt-3 bg-purple-100 text-purple-800 font-black text-2xl px-6 py-2 rounded-full shadow-sm">
+                            ( <span id="coord-x">2</span> , <span id="coord-y">3</span> )
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ángulos -->
+                <div class="card border-t-8 border-purple-500 p-5 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-purple-700 mb-2">📐 Ángulos</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="theory-box border-purple-400 text-sm">
+                            <b>Agudo:</b> Menos de 90º<br>
+                            <b>Recto:</b> Exactamente 90º<br>
+                            <b>Obtuso:</b> Entre 90º y 180º<br>
+                            <b>Llano:</b> Exactamente 180º<br>
+                            <b>Completo:</b> 360º
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <canvas id="angleCanvas" width="200" height="150" class="bg-slate-50 rounded-lg mb-2 border w-full max-w-[250px]"></canvas>
+                            <input type="range" id="angle-slider" min="0" max="360" value="45" class="w-full max-w-[250px] cursor-pointer">
+                            <div class="mt-2 text-center font-bold text-lg">
+                                <span id="angle-val">45</span>º - <span id="angle-type" class="text-purple-600 uppercase font-black">AGUDO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clasificación Polígonos -->
+                <div class="card border-t-8 border-purple-600 p-5 lg:col-span-3">
+                    <h3 class="text-xl font-bold text-purple-700 mb-2">💠 Clasificación: Triángulos y Cuadriláteros</h3>
+                    <div class="theory-box border-purple-500 text-sm mb-4">
+                        Un polígono es una figura plana cerrada. Si todos sus lados y ángulos son iguales, es <b>Regular</b>.
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-purple-50 p-4 rounded-lg border border-purple-100 shadow-sm">
+                            <h4 class="font-black text-purple-800 mb-2 border-b border-purple-200 pb-1">Triángulos (3 lados)</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><b>Por lados:</b> Equilátero (3 iguales), Isósceles (2 iguales), Escaleno (0 iguales).</li>
+                                <li><b>Por ángulos:</b> Acutángulo (3 agudos), Rectángulo (1 recto), Obtusángulo (1 obtuso).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-pink-50 p-4 rounded-lg border border-pink-100 shadow-sm">
+                            <h4 class="font-black text-pink-800 mb-2 border-b border-pink-200 pb-1">Cuadriláteros (4 lados)</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><b>Paralelogramos (paralelos 2 a 2):</b> Cuadrado, Rectángulo, Rombo, Romboide.</li>
+                                <li><b>No paralelogramos:</b> Trapecio (solo 2 paralelos), Trapezoide (ninguno).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Áreas, Perímetros y Volumen -->
+                <div class="card border-t-8 border-purple-700 p-5 lg:col-span-3">
+                    <h3 class="text-xl font-bold text-purple-700 mb-4">📏 Áreas, Perímetros y Volumen</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Cuadrado -->
+                        <div class="border border-slate-200 rounded-lg p-3 bg-white shadow-sm hover:border-purple-300 transition">
+                            <h4 class="font-bold text-slate-800 border-b pb-1 mb-2">Cuadrado</h4>
+                            <div class="flex items-center gap-2 text-sm text-slate-600 mb-3">Lado (l): <input type="number" id="sq-l" value="5" class="w-12 border rounded px-1 text-center font-bold" oninput="calcGeo()"></div>
+                            <div class="text-sm bg-slate-50 p-2 rounded">
+                                <p>P = 4 &times; l = <span id="sq-p" class="font-bold text-slate-800">20</span></p>
+                                <p>A = l &times; l = <span id="sq-a" class="font-black text-purple-600">25</span></p>
+                            </div>
+                        </div>
+                        <!-- Rectángulo -->
+                        <div class="border border-slate-200 rounded-lg p-3 bg-white shadow-sm hover:border-purple-300 transition">
+                            <h4 class="font-bold text-slate-800 border-b pb-1 mb-2">Rectángulo</h4>
+                            <div class="flex items-center gap-2 text-sm text-slate-600 mb-1">b: <input type="number" id="rec-b" value="6" class="w-12 border rounded px-1 font-bold" oninput="calcGeo()"></div>
+                            <div class="flex items-center gap-2 text-sm text-slate-600 mb-2">h: <input type="number" id="rec-h" value="4" class="w-12 border rounded px-1 font-bold" oninput="calcGeo()"></div>
+                            <div class="text-sm bg-slate-50 p-2 rounded">
+                                <p>P = 2b + 2h = <span id="rec-p" class="font-bold text-slate-800">20</span></p>
+                                <p>A = b &times; h = <span id="rec-a" class="font-black text-purple-600">24</span></p>
+                            </div>
+                        </div>
+                        <!-- Triángulo -->
+                        <div class="border border-slate-200 rounded-lg p-3 bg-white shadow-sm hover:border-purple-300 transition">
+                            <h4 class="font-bold text-slate-800 border-b pb-1 mb-2">Triángulo</h4>
+                            <div class="flex items-center gap-2 text-sm text-slate-600 mb-1">b: <input type="number" id="tri-b" value="8" class="w-12 border rounded px-1 font-bold" oninput="calcGeo()"></div>
+                            <div class="flex items-center gap-2 text-sm text-slate-600 mb-2">h: <input type="number" id="tri-h" value="5" class="w-12 border rounded px-1 font-bold" oninput="calcGeo()"></div>
+                            <div class="text-sm bg-slate-50 p-2 rounded">
+                                <p>A = (b &times; h) &divide; 2</p>
+                                <p>A = <span id="tri-a" class="font-black text-purple-600 text-lg">20</span></p>
+                            </div>
+                        </div>
+                        <!-- Ortoedro -->
+                        <div class="border border-slate-200 rounded-lg p-3 bg-purple-50 shadow-sm border-purple-300">
+                            <h4 class="font-bold text-purple-800 border-b border-purple-200 pb-1 mb-2">Ortoedro (Volumen)</h4>
+                            <div class="flex gap-1 text-xs mb-3">
+                                <input type="number" id="ort-l" value="5" class="w-1/3 border rounded p-1 text-center font-bold" oninput="calcGeo()" title="Largo">
+                                <input type="number" id="ort-a" value="3" class="w-1/3 border rounded p-1 text-center font-bold" oninput="calcGeo()" title="Ancho">
+                                <input type="number" id="ort-h" value="4" class="w-1/3 border rounded p-1 text-center font-bold" oninput="calcGeo()" title="Alto">
+                            </div>
+                            <p class="text-xs text-center text-slate-600 mb-1">V = largo &times; ancho &times; alto</p>
+                            <div class="bg-white p-2 rounded text-center border border-purple-100">
+                                <p class="text-lg font-black text-purple-700">V = <span id="ort-res">60</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= BLOQUE 5: MEDIDA ================= -->
+        <section id="medida" class="scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-black text-amber-800 mb-6 border-b-4 border-amber-200 inline-block pb-2">5. Medida</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Sistema Métrico (Arreglado tipografía) -->
+                <div class="card border-t-8 border-amber-500 p-5">
+                    <h3 class="text-xl font-bold text-amber-700 mb-2">📏 Sistema Métrico Decimal</h3>
+                    <div class="theory-box border-amber-400 text-sm">
+                        <b>Bajar escalera (&rarr;):</b> Multiplicar (añadir ceros o mover coma a la derecha).<br>
+                        <b>Subir escalera (&larr;):</b> Dividir (quitar ceros o mover coma a la izquierda).
+                    </div>
+                    
+                    <div class="bg-slate-800 text-white rounded-lg p-5 font-mono text-center shadow-lg">
+                        <div class="text-amber-400 font-bold mb-4 text-lg">k - h - da - (unidad) - d - c - m</div>
+                        <ul class="text-sm space-y-3 text-left inline-block">
+                            <li><span class="text-blue-300 w-24 inline-block">Longitud (m):</span> <b>&times; 10</b> / <b>&divide; 10</b> por escalón.</li>
+                            <li><span class="text-blue-300 w-24 inline-block">Masa (g):</span> <b>&times; 10</b> / <b>&divide; 10</b> por escalón.</li>
+                            <li><span class="text-blue-300 w-24 inline-block">Capacidad (l):</span> <b>&times; 10</b> / <b>&divide; 10</b> por escalón.</li>
+                            <li class="text-emerald-300 pt-3 border-t border-slate-600"><span class="w-24 inline-block">Superficie (m²):</span> <b>&times; 100</b> / <b>&divide; 100</b> (2 ceros)</li>
+                            <li class="text-rose-300 pt-1"><span class="w-24 inline-block">Volumen (m³):</span> <b>&times; 1000</b> / <b>&divide; 1000</b> (3 ceros)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Sistema Sexagesimal -->
+                <div class="card border-t-8 border-amber-600 p-5">
+                    <h3 class="text-xl font-bold text-amber-700 mb-2">⏱️ Sistema Sexagesimal</h3>
+                    <div class="theory-box border-amber-500 text-sm">
+                        Se usa para medir tiempo y ángulos. Va de 60 en 60.<br>
+                        <b>1 hora (o grado) = 60 min</b> | <b>1 min = 60 seg</b>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-5 rounded-xl border border-amber-200">
+                        <p class="font-bold text-center mb-3 text-amber-800 border-b border-amber-200 pb-1">Suma de Tiempos</p>
+                        <div class="flex items-center justify-center gap-2 mb-2">
+                            <input type="number" id="sx-h1" value="2" class="w-12 border border-slate-300 rounded text-center font-bold">h
+                            <input type="number" id="sx-m1" value="45" class="w-12 border border-slate-300 rounded text-center font-bold">m
+                            <input type="number" id="sx-s1" value="30" class="w-12 border border-slate-300 rounded text-center font-bold">s
+                        </div>
+                        <div class="text-center font-black text-2xl mb-1 text-amber-600">+</div>
+                        <div class="flex items-center justify-center gap-2 mb-5">
+                            <input type="number" id="sx-h2" value="1" class="w-12 border border-slate-300 rounded text-center font-bold">h
+                            <input type="number" id="sx-m2" value="20" class="w-12 border border-slate-300 rounded text-center font-bold">m
+                            <input type="number" id="sx-s2" value="40" class="w-12 border border-slate-300 rounded text-center font-bold">s
+                        </div>
+                        <button onclick="calcSexagesimal()" class="w-full bg-amber-500 text-white font-bold py-2 rounded shadow hover:bg-amber-600 transition mb-4">Sumar y Ajustar</button>
+                        <div class="text-center text-2xl font-black text-amber-800 bg-white p-3 rounded-lg border border-amber-300 shadow-sm" id="sx-res">
+                            4h 6m 10s
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= BLOQUE 6: ESTADÍSTICA Y PROBABILIDAD ================= -->
+        <section id="estadistica" class="scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-black text-rose-800 mb-6 border-b-4 border-rose-200 inline-block pb-2">6. Estadística y Probabilidad</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Estadística -->
+                <div class="card border-t-8 border-rose-500 p-5">
+                    <h3 class="text-xl font-bold text-rose-700 mb-2">📊 Media, Moda, Mediana y Rango</h3>
+                    <div class="theory-box border-rose-400 text-xs">
+                        <b>Media:</b> Sumar todo y dividir entre la cantidad.<br>
+                        <b>Moda:</b> El dato que más se repite.<br>
+                        <b>Mediana:</b> Ordenar de menor a mayor y coger el centro.<br>
+                        <b>Rango:</b> Mayor menos menor.
+                    </div>
+                    
+                    <label class="text-sm font-bold text-slate-600 block mb-1">Introduce números separados por comas:</label>
+                    <input type="text" id="stat-data" value="5, 7, 8, 5, 10" class="w-full border-2 border-slate-300 rounded p-2 mb-3 text-lg font-mono text-center">
+                    <button onclick="calcStats()" class="w-full bg-slate-800 text-white font-bold py-2 rounded mb-4 hover:bg-slate-700 transition">Calcular Parámetros</button>
+                    
+                    <div class="grid grid-cols-2 gap-2 text-sm">
+                        <div class="bg-rose-50 p-2 rounded border border-rose-100 flex justify-between items-center"><b>Media:</b> <span id="st-mean" class="text-lg font-black text-rose-600">7</span></div>
+                        <div class="bg-rose-50 p-2 rounded border border-rose-100 flex justify-between items-center"><b>Moda:</b> <span id="st-mode" class="text-lg font-black text-rose-600">5</span></div>
+                        <div class="bg-rose-50 p-2 rounded border border-rose-100 flex justify-between items-center"><b>Mediana:</b> <span id="st-median" class="text-lg font-black text-rose-600">7</span></div>
+                        <div class="bg-rose-50 p-2 rounded border border-rose-100 flex justify-between items-center"><b>Rango:</b> <span id="st-range" class="text-lg font-black text-rose-600">5</span></div>
+                    </div>
+                </div>
+
+                <!-- Ley de Laplace -->
+                <div class="card border-t-8 border-rose-600 p-5">
+                    <h3 class="text-xl font-bold text-rose-700 mb-2">🎲 Probabilidad (Ley de Laplace)</h3>
+                    <div class="theory-box border-rose-500 text-sm">
+                        La probabilidad es una fracción:<br>
+                        <b>Probabilidad = Casos Favorables / Casos Posibles</b>
+                    </div>
+                    
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 mt-4 text-center">
+                        <p class="text-sm font-bold text-slate-600 mb-4 border-b pb-2">Ej: Sacar una bola verde de una bolsa</p>
+                        
+                        <div class="flex items-center justify-center gap-4">
+                            <div class="text-right">
+                                <label class="block text-xs font-bold uppercase text-emerald-600">Favorables (Verdes)</label>
+                                <input type="number" id="lap-fav" value="3" class="w-16 border-2 border-emerald-300 rounded text-center font-bold text-xl p-1 mt-1" oninput="calcLaplace()">
+                            </div>
+                            <div class="text-3xl font-black text-slate-400 mt-4">/</div>
+                            <div class="text-left">
+                                <label class="block text-xs font-bold uppercase text-slate-500">Posibles (Total)</label>
+                                <input type="number" id="lap-pos" value="10" class="w-16 border-2 border-slate-300 rounded text-center font-bold text-xl p-1 mt-1" oninput="calcLaplace()">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 text-xl font-black bg-white py-3 rounded-lg shadow-sm border border-slate-100">
+                            <span id="lap-frac" class="text-slate-700">3/10</span> = 
+                            <span id="lap-dec" class="text-rose-500">0.3</span> = 
+                            <span id="lap-perc" class="text-rose-600 text-3xl ml-2">30%</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-400 py-10 text-center text-sm">
+        <p class="max-w-3xl mx-auto px-4 italic mb-6 text-slate-300">"Las matemáticas son el alfabeto con el cual Dios ha escrito el universo" — Galileo Galilei</p>
+        <a href="#" class="inline-block bg-slate-700 text-white px-6 py-2 rounded-full hover:bg-slate-600 transition font-bold shadow-lg">⬆ Volver arriba</a>
+    </footer>
+
+    <script>
+        // --- UTILIDADES ---
+        function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+        function lcm(a, b) { return (a * b) / gcd(a, b); }
+
+        // --- BLOQUE 1: NÚMEROS ---
+        function calcRound() {
+            const num = parseFloat(document.getElementById('rnd-num').value) || 0;
+            const order = parseInt(document.getElementById('rnd-order').value) || 10;
+            const res = Math.round(num / order) * order;
+            document.getElementById('rnd-res').innerText = res.toLocaleString('es-ES');
+        }
+
+        function calcFactors() {
+            let n = parseInt(document.getElementById('fact-num').value);
+            if(isNaN(n) || n < 2) {
+                document.getElementById('fact-res').innerHTML = "Número no válido (&ge; 2)";
+                return;
+            }
+            const originalN = n;
+            let factors = [];
+            let divisor = 2;
+            while(n >= 2){
+                if(n % divisor === 0){
+                    factors.push(divisor);
+                    n = n / divisor;
+                } else {
+                    divisor++;
+                }
+            }
+            
+            let counts = {};
+            factors.forEach(x => { counts[x] = (counts[x] || 0) + 1; });
+            
+            let resStr = [];
+            for(let p in counts){
+                if(counts[p] > 1) resStr.push(`${p}<sup>${counts[p]}</sup>`);
+                else resStr.push(`${p}`);
+            }
+            
+            document.getElementById('fact-res').innerHTML = `${originalN} = ` + (resStr.join(' &times; ') || originalN);
+        }
+
+        function calcPow() {
+            const b = parseFloat(document.getElementById('pow-base').value) || 0;
+            const e = parseFloat(document.getElementById('pow-exp').value) || 0;
+            document.getElementById('pow-res').innerText = Math.pow(b, e).toLocaleString('es-ES');
+        }
+
+        function calcSqrt() {
+            const n = parseFloat(document.getElementById('sqrt-num').value) || 0;
+            if(n < 0) { document.getElementById('sqrt-res').innerText = "Err"; return; }
+            const res = Math.sqrt(n);
+            document.getElementById('sqrt-res').innerText = Number.isInteger(res) ? res : res.toFixed(2);
+        }
+
+        function calcInt() {
+            const n1 = parseFloat(document.getElementById('int-n1').value) || 0;
+            const n2 = parseFloat(document.getElementById('int-n2').value) || 0;
+            const op = document.getElementById('int-op').value;
+            let res = 0;
+            let msg = "";
+
+            if(op === '+') res = n1 + n2;
+            if(op === '-') res = n1 - n2;
+            if(op === '*') {
+                res = n1 * n2;
+                if(n1>0 && n2>0) msg = "Más por Más = Más (+)";
+                else if(n1<0 && n2<0) msg = "Menos por Menos = Más (+)";
+                else msg = "Distinto signo = Menos (-)";
+            }
+            if(op === '/') {
+                res = n2 !== 0 ? n1 / n2 : 0;
+                if(n1>0 && n2>0) msg = "Más entre Más = Más (+)";
+                else if(n1<0 && n2<0) msg = "Menos entre Menos = Más (+)";
+                else msg = "Distinto signo = Menos (-)";
+            }
+
+            const resDiv = document.getElementById('int-res');
+            resDiv.innerText = (res > 0 && op !== '*' && op !== '/') ? "+" + res : res;
+            
+            // Colores
+            if(res > 0) { resDiv.className = "font-black text-white bg-blue-600 px-3 py-1 rounded-lg min-w-[3rem]"; }
+            else if(res < 0) { resDiv.className = "font-black text-white bg-red-600 px-3 py-1 rounded-lg min-w-[3rem]"; }
+            else { resDiv.className = "font-black text-white bg-slate-600 px-3 py-1 rounded-lg min-w-[3rem]"; }
+
+            document.getElementById('int-msg').innerText = (op==='*' || op==='/') ? msg : "Ganancias (+) y Deudas (-)";
+        }
+
+        // --- BLOQUE 2: FRACCIONES ---
+        function calcAllFractions() {
+            const n1 = parseInt(document.getElementById('fc-n1').value) || 0;
+            const d1 = parseInt(document.getElementById('fc-d1').value) || 1;
+            const op = document.getElementById('fc-op').value;
+            const n2 = parseInt(document.getElementById('fc-n2').value) || 0;
+            const d2 = parseInt(document.getElementById('fc-d2').value) || 1;
+
+            if (d1 === 0 || d2 === 0) { document.getElementById('fc-res').innerText = "Err"; return; }
+
+            let resN, resD;
+
+            if (op === '+') { resD = lcm(d1, d2); resN = (n1 * (resD / d1)) + (n2 * (resD / d2)); } 
+            else if (op === '-') { resD = lcm(d1, d2); resN = (n1 * (resD / d1)) - (n2 * (resD / d2)); } 
+            else if (op === '*') { resN = n1 * n2; resD = d1 * d2; } 
+            else if (op === '/') { resN = n1 * d2; resD = d1 * n2; }
+
+            if(resD === 0) { document.getElementById('fc-res').innerText = "Err"; return; }
+
+            let sign = (resN * resD < 0) ? "-" : "";
+            resN = Math.abs(resN);
+            resD = Math.abs(resD);
+            const common = gcd(resN, resD);
+            resN /= common; resD /= common;
+
+            document.getElementById('fc-res').innerText = resD === 1 ? `${sign}${resN}` : `${sign}${resN}/${resD}`;
+        }
+
+        function calcFracAmount() {
+            const n = parseFloat(document.getElementById('famt-n').value) || 0;
+            const d = parseFloat(document.getElementById('famt-d').value) || 1;
+            const t = parseFloat(document.getElementById('famt-tot').value) || 0;
+            if(d === 0) return;
+            const res = (t / d) * n;
+            document.getElementById('famt-res').innerText = Number.isInteger(res) ? res : res.toFixed(2);
+        }
+
+        // --- BLOQUE 3: PROPORCIONALIDAD ---
+        function calcReglaTres() {
+            const a = parseFloat(document.getElementById('r3-a').value) || 0;
+            const b = parseFloat(document.getElementById('r3-b').value) || 0;
+            const c = parseFloat(document.getElementById('r3-c').value) || 0;
+            
+            document.getElementById('r3-l1').innerText = c;
+            document.getElementById('r3-l2').innerText = b;
+            document.getElementById('r3-l3').innerText = a;
+
+            if(a === 0) { document.getElementById('r3-res').innerText = "Err"; return; }
+            const res = (c * b) / a;
+            document.getElementById('r3-res').innerText = Number.isInteger(res) ? res : res.toFixed(2);
+        }
+
+        function calcPorcentaje1() {
+            const p = parseFloat(document.getElementById('porc-p').value) || 0;
+            const t = parseFloat(document.getElementById('porc-t').value) || 0;
+            const res = (p / 100) * t;
+            document.getElementById('porc-res1').innerText = Number.isInteger(res) ? res : res.toFixed(2);
+        }
+
+        function calcPorcentaje2() {
+            const part = parseFloat(document.getElementById('porc-part').value) || 0;
+            const tot = parseFloat(document.getElementById('porc-tot').value) || 0;
+            if(tot === 0) return;
+            const res = (part / tot) * 100;
+            document.getElementById('porc-res2').innerText = (Number.isInteger(res) ? res : res.toFixed(1)) + "%";
+        }
+
+        function calcEscala() {
+            const esc = parseFloat(document.getElementById('esc-escala').value) || 0;
+            const pl = parseFloat(document.getElementById('esc-plano').value) || 0;
+            const cmReales = pl * esc;
+            document.getElementById('esc-res-cm').innerText = cmReales;
+            document.getElementById('esc-res-m').innerText = (cmReales / 100).toLocaleString('es-ES');
+        }
+
+        // --- BLOQUE 4: GEOMETRÍA ---
+        function drawAngle() {
+            const slider = document.getElementById('angle-slider');
+            const canvas = document.getElementById('angleCanvas');
+            const ctx = canvas.getContext('2d');
+            const angle = parseInt(slider.value);
+            
+            document.getElementById('angle-val').innerText = angle;
+            let type = "Agudo";
+            if(angle === 0) type = "Nulo";
+            else if (angle === 90) type = "Recto";
+            else if (angle > 90 && angle < 180) type = "Obtuso";
+            else if (angle === 180) type = "Llano";
+            else if (angle > 180 && angle < 360) type = "Cóncavo";
+            else if (angle === 360) type = "Completo";
+            document.getElementById('angle-type').innerText = type;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const cx = 50, cy = 100, len = 80;
+
+            ctx.beginPath();
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+            ctx.moveTo(cx, cy); ctx.lineTo(cx + len, cy);
+            ctx.stroke();
+
+            const rad = (angle * Math.PI) / 180;
+            ctx.beginPath();
+            ctx.strokeStyle = '#9333ea'; ctx.lineWidth = 4;
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + len * Math.cos(-rad), cy + len * Math.sin(-rad));
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.strokeStyle = '#d8b4fe'; ctx.lineWidth = 2;
+            if (angle > 0) ctx.arc(cx, cy, 30, 0, -rad, true);
+            ctx.stroke();
+        }
+
+        function calcGeo() {
+            const sl = parseFloat(document.getElementById('sq-l').value) || 0;
+            document.getElementById('sq-p').innerText = sl * 4;
+            document.getElementById('sq-a').innerText = sl * sl;
+
+            const rb = parseFloat(document.getElementById('rec-b').value) || 0;
+            const rh = parseFloat(document.getElementById('rec-h').value) || 0;
+            document.getElementById('rec-p').innerText = 2*(rb+rh);
+            document.getElementById('rec-a').innerText = rb * rh;
+
+            const tb = parseFloat(document.getElementById('tri-b').value) || 0;
+            const th = parseFloat(document.getElementById('tri-h').value) || 0;
+            document.getElementById('tri-a').innerText = (tb*th)/2;
+
+            const ol = parseFloat(document.getElementById('ort-l').value) || 0;
+            const oa = parseFloat(document.getElementById('ort-a').value) || 0;
+            const oh = parseFloat(document.getElementById('ort-h').value) || 0;
+            document.getElementById('ort-res').innerText = ol*oa*oh;
+        }
+
+        // PLANO CARTESIANO INTERACTIVO
+        const coordCanvas = document.getElementById('coordCanvas');
+        const coordCtx = coordCanvas.getContext('2d');
+        let currentPoint = {x: 2, y: 3};
+
+        function drawCoordinatePlane() {
+            const w = coordCanvas.width;
+            const h = coordCanvas.height;
+            const step = w / 10; // Rango de -5 a 5
+            
+            coordCtx.clearRect(0, 0, w, h);
+            
+            // Grid
+            coordCtx.strokeStyle = '#e2e8f0';
+            coordCtx.lineWidth = 1;
+            for(let i=0; i<=10; i++) {
+                coordCtx.beginPath(); coordCtx.moveTo(i*step, 0); coordCtx.lineTo(i*step, h); coordCtx.stroke();
+                coordCtx.beginPath(); coordCtx.moveTo(0, i*step); coordCtx.lineTo(w, i*step); coordCtx.stroke();
+            }
+
+            // Ejes
+            coordCtx.strokeStyle = '#334155';
+            coordCtx.lineWidth = 2;
+            coordCtx.beginPath(); coordCtx.moveTo(w/2, 0); coordCtx.lineTo(w/2, h); coordCtx.stroke();
+            coordCtx.beginPath(); coordCtx.moveTo(0, h/2); coordCtx.lineTo(w, h/2); coordCtx.stroke();
+
+            // Dibujar punto
+            const px = (w/2) + (currentPoint.x * step);
+            const py = (h/2) - (currentPoint.y * step);
+            
+            coordCtx.beginPath();
+            coordCtx.arc(px, py, 6, 0, Math.PI*2);
+            coordCtx.fillStyle = '#ef4444'; // Red-500
+            coordCtx.fill();
+            coordCtx.strokeStyle = '#991b1b';
+            coordCtx.stroke();
+
+            // Actualizar texto
+            document.getElementById('coord-x').innerText = currentPoint.x > 0 ? "+"+currentPoint.x : currentPoint.x;
+            document.getElementById('coord-y').innerText = currentPoint.y > 0 ? "+"+currentPoint.y : currentPoint.y;
+            
+            // Colores del texto dependiendo del signo
+            document.getElementById('coord-x').className = currentPoint.x >= 0 ? 'text-blue-600' : 'text-red-600';
+            document.getElementById('coord-y').className = currentPoint.y >= 0 ? 'text-blue-600' : 'text-red-600';
+        }
+
+        function handleCanvasClick(e) {
+            const rect = coordCanvas.getBoundingClientRect();
+            // Escalar en caso de que el CSS cambie el tamaño visual vs real
+            const scaleX = coordCanvas.width / rect.width;
+            const scaleY = coordCanvas.height / rect.height;
+            
+            const x = (e.clientX - rect.left) * scaleX;
+            const y = (e.clientY - rect.top) * scaleY;
+
+            const w = coordCanvas.width;
+            const h = coordCanvas.height;
+            const step = w / 10;
+
+            // Convertir píxeles a coordenadas matemáticas (redondeadas al entero más cercano)
+            let mathX = Math.round((x - w/2) / step);
+            let mathY = Math.round(-(y - h/2) / step);
+
+            // Limitar a los bordes (-5 a 5)
+            mathX = Math.max(-5, Math.min(5, mathX));
+            mathY = Math.max(-5, Math.min(5, mathY));
+
+            currentPoint = {x: mathX, y: mathY};
+            drawCoordinatePlane();
+        }
+
+        coordCanvas.addEventListener('mousedown', handleCanvasClick);
+        // Soporte táctil básico
+        coordCanvas.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evitar scroll
+            const touch = e.touches[0];
+            handleCanvasClick(touch);
+        });
+
+        // --- BLOQUE 5: MEDIDA ---
+        function calcSexagesimal() {
+            const h1 = parseInt(document.getElementById('sx-h1').value) || 0;
+            const m1 = parseInt(document.getElementById('sx-m1').value) || 0;
+            const s1 = parseInt(document.getElementById('sx-s1').value) || 0;
+            const h2 = parseInt(document.getElementById('sx-h2').value) || 0;
+            const m2 = parseInt(document.getElementById('sx-m2').value) || 0;
+            const s2 = parseInt(document.getElementById('sx-s2').value) || 0;
+
+            let totalS = s1 + s2;
+            let carryM = Math.floor(totalS / 60);
+            totalS = totalS % 60;
+
+            let totalM = m1 + m2 + carryM;
+            let carryH = Math.floor(totalM / 60);
+            totalM = totalM % 60;
+
+            let totalH = h1 + h2 + carryH;
+
+            document.getElementById('sx-res').innerText = `${totalH}h ${totalM}m ${totalS}s`;
+        }
+
+        // --- BLOQUE 6: ESTADÍSTICA ---
+        function calcStats() {
+            const input = document.getElementById('stat-data').value;
+            let arr = input.split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x));
+            
+            if(arr.length === 0) {
+                document.getElementById('st-mean').innerText = "-";
+                document.getElementById('st-mode').innerText = "-";
+                document.getElementById('st-median').innerText = "-";
+                document.getElementById('st-range').innerText = "-";
+                return;
+            }
+
+            const sum = arr.reduce((a,b) => a+b, 0);
+            document.getElementById('st-mean').innerText = (sum / arr.length).toFixed(2);
+
+            const min = Math.min(...arr);
+            const max = Math.max(...arr);
+            document.getElementById('st-range').innerText = (max - min);
+
+            const sorted = [...arr].sort((a,b) => a-b);
+            const mid = Math.floor(sorted.length / 2);
+            const median = sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid-1] + sorted[mid])/2;
+            document.getElementById('st-median').innerText = median;
+
+            const freq = {};
+            let maxFreq = 0;
+            let modes = [];
+            for (let num of arr) {
+                freq[num] = (freq[num] || 0) + 1;
+                if (freq[num] > maxFreq) maxFreq = freq[num];
+            }
+            for (let num in freq) {
+                if (freq[num] === maxFreq) modes.push(num);
+            }
+            document.getElementById('st-mode').innerText = modes.length === arr.length ? "Amoral (No hay)" : modes.join(', ');
+        }
+
+        function calcLaplace() {
+            const fav = parseFloat(document.getElementById('lap-fav').value) || 0;
+            const pos = parseFloat(document.getElementById('lap-pos').value) || 1;
+            
+            if(pos === 0 || fav > pos || fav < 0) {
+                document.getElementById('lap-frac').innerText = "Err";
+                document.getElementById('lap-dec').innerText = "-";
+                document.getElementById('lap-perc').innerText = "-";
+                return;
+            }
+
+            const dec = fav / pos;
+            document.getElementById('lap-frac').innerText = `${fav}/${pos}`;
+            document.getElementById('lap-dec').innerText = dec.toFixed(3);
+            document.getElementById('lap-perc').innerText = (dec * 100).toFixed(1) + "%";
+        }
+
+        // Iniciar todo
+        window.onload = () => {
+            calcRound();
+            calcFactors();
+            calcPow();
+            calcSqrt();
+            calcInt();
+            calcAllFractions();
+            calcFracAmount();
+            calcReglaTres();
+            calcPorcentaje1();
+            calcPorcentaje2();
+            calcEscala();
+            calcGeo();
+            drawAngle();
+            drawCoordinatePlane(); // Iniciar Canvas
+            calcSexagesimal();
+            calcStats();
+            calcLaplace();
+            
+            // Re-dibujar slider si cambia
+            document.getElementById('angle-slider').addEventListener('input', drawAngle);
+        };
+    </script>
+</body>
+</html>
